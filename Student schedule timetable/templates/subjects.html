@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+{% macro levels(selected) %}<select name="difficulty" aria-label="Difficulty">{% for d in ['hard','moderate','easy'] %}<option value="{{ d }}" {% if d==selected %}selected{% endif %}>{{ d|title }}</option>{% endfor %}</select>{% endmacro %}
+<form class="card" method="post" action="{{ url_for('add_subject') }}"><h2>Add a subject</h2><input name="name" placeholder="Subject name" maxlength="50" required>{{ levels('moderate') }}<button>Add subject</button></form>
+<div class="grid">{% for s in subjects %}<div class="card">
+<form method="post" action="{{ url_for('update_subject', subject_id=s.id) }}"><input name="name" value="{{ s.name }}" maxlength="50" required aria-label="Subject name">{{ levels(s.difficulty) }}<button>Save</button></form>
+<form method="post" action="{{ url_for('delete_subject', subject_id=s.id) }}"><p><button class="red">Delete</button></p></form></div>
+{% else %}<p>No subjects yet. Add at least 2.</p>{% endfor %}</div>
+{% endblock %}

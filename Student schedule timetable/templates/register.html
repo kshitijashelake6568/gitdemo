@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<form class="card narrow" method="post"><h2>Create account</h2>
+<label>Username<input name="username" required pattern="[A-Za-z0-9_]{3,30}" value="{{ request.form.username }}"></label>
+<label>Gmail address<input type="email" name="email" required value="{{ request.form.email }}"></label>
+<label>Mobile number<input name="mobile" required pattern="[7-9][0-9]{9}" value="{{ request.form.mobile }}"></label>
+<label>Password (6+ characters, 1 special)<input type="password" name="password" required minlength="6"></label>
+<button>Create account</button></form>
+{% endblock %}

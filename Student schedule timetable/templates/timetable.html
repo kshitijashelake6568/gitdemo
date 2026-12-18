@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<form class="card" method="post" action="{{ url_for('generate_timetable') }}"><h2>🗓️ Plan your week</h2>
+<label>Study hours per day<input type="number" name="daily_hours" min="1" max="16" step="0.25" value="{{ daily_hours or 5 }}" required></label>
+<label>Subjects per day<select name="subjects_per_day"><option value="2">2</option><option value="3">3</option></select></label>
+<button>Generate timetable</button></form>
+{% if schedule %}<h2>Your week: {{ daily_hours }} hours a day</h2><p>Harder subjects get more time. Take short breaks in addition to these hours.</p>
+<div class="grid">{% for d in schedule %}<div class="card"><h3>{{ d.day }}</h3>
+{% for s in d.subjects %}<div class="slot {{ s.level }}"><span>{{ s.name }}</span><strong>{{ s.time }}</strong></div>{% endfor %}</div>{% endfor %}</div>{% endif %}
+{% endblock %}
